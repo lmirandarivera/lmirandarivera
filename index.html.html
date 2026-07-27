@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laura Miranda | Instructional Designer</title>
+<meta name="description" content="Instructional designer with an international education background. I build learning that's clear, engaging, and actually sticks.">
+<meta property="og:title" content="Laura Miranda | Instructional Designer">
+<meta property="og:description" content="I build learning that's clear, engaging, and actually sticks.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#F2F0E8;
+  --paper-2:#E8E5DA;
+  --cover:#123141;
+  --cover-2:#0C222E;
+  --ink:#1A2226;
+  --ink-soft:#4A575E;
+  --sea:#1C6E6B;
+  --gold:#C08E33;
+  --stamp:#A8443B;
+  --rule:rgba(26,34,38,.16);
+  --rule-light:rgba(242,240,232,.22);
+
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Newsreader",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+
+  --pad:clamp(1.25rem,5vw,5rem);
+  --maxw:1180px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:clamp(1.02rem,.55vw + .9rem,1.16rem);
+  line-height:1.62;
+  font-weight:300;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+:focus-visible{
+  outline:2.5px solid var(--gold);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.68rem;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--sea);
+  margin:0;
+}
+.eyebrow--light{color:var(--gold)}
+
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;letter-spacing:-.025em;margin:0}
+.serif-em{font-family:var(--body);font-weight:400;font-style:italic;letter-spacing:-.01em}
+
+/* ---------- skip link ---------- */
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  background:var(--cover);color:var(--paper);
+  padding:.75rem 1.25rem;font-family:var(--mono);font-size:.75rem;
+}
+.skip:focus{left:0}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(242,240,232,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.nav__in{
+  max-width:var(--maxw);margin:0 auto;padding:.85rem var(--pad);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.nav__brand{
+  font-family:var(--display);font-weight:800;font-size:1rem;
+  letter-spacing:-.02em;text-decoration:none;
+}
+.nav__brand span{color:var(--sea)}
+.nav__links{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
+.nav__links a{
+  font-family:var(--mono);font-size:.72rem;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  color:var(--ink-soft);padding-bottom:2px;border-bottom:1.5px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.nav__links a:hover{color:var(--ink);border-bottom-color:var(--gold)}
+@media(max-width:720px){
+  .nav__links{gap:.95rem}
+  .nav__links a{font-size:.63rem;letter-spacing:.06em}
+  .nav__brand{font-size:.9rem}
+}
+@media(max-width:430px){ .nav__links li:first-child{display:none} }
+
+/* ---------- hero ---------- */
+.hero{
+  background:var(--cover);
+  color:var(--paper);
+  padding:clamp(4.5rem,12vh,8.5rem) 0 clamp(3.5rem,9vh,6rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{ /* security-paper guilloche hairlines */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(115deg,transparent 0 34px,rgba(192,142,51,.09) 34px 35px),
+    repeating-linear-gradient(-115deg,transparent 0 34px,rgba(28,110,107,.13) 34px 35px);
+  mask-image:radial-gradient(120% 90% at 88% 8%,#000 0%,transparent 68%);
+  -webkit-mask-image:radial-gradient(120% 90% at 88% 8%,#000 0%,transparent 68%);
+}
+.hero__in{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.hero__route{
+  display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.7rem;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:2rem;
+}
+.hero__route i{font-style:normal;color:rgba(242,240,232,.45)}
+.hero h1{
+  font-size:clamp(2.5rem,7.2vw,5.2rem);
+  max-width:15ch;
+  margin-bottom:1.7rem;
+}
+.hero h1 em{
+  font-family:var(--body);font-style:italic;font-weight:400;
+  color:var(--gold);letter-spacing:-.01em;
+}
+.hero__sub{
+  max-width:52ch;color:rgba(242,240,232,.8);
+  font-size:clamp(1.05rem,.5vw + .95rem,1.28rem);
+  margin:0 0 2.6rem;
+}
+.hero__cta{display:flex;gap:.85rem;flex-wrap:wrap}
+
+.btn{
+  display:inline-block;text-decoration:none;
+  font-family:var(--mono);font-size:.74rem;font-weight:600;
+  letter-spacing:.13em;text-transform:uppercase;
+  padding:.95rem 1.6rem;border:1.5px solid;
+  transition:background .2s,color .2s,transform .2s;
+}
+.btn--solid{background:var(--gold);border-color:var(--gold);color:var(--cover-2)}
+.btn--solid:hover{background:transparent;color:var(--gold);transform:translateY(-2px)}
+.btn--ghost{background:transparent;border-color:rgba(242,240,232,.4);color:var(--paper)}
+.btn--ghost:hover{border-color:var(--paper);transform:translateY(-2px)}
+.btn--ink{background:var(--cover);border-color:var(--cover);color:var(--paper)}
+.btn--ink:hover{background:transparent;color:var(--cover);transform:translateY(-2px)}
+
+/* ---------- section scaffolding ---------- */
+.section{padding:clamp(4rem,9vh,7rem) 0}
+.section--tint{background:var(--paper-2)}
+.section__head{
+  display:grid;grid-template-columns:1fr;gap:.9rem;
+  padding-top:1.4rem;border-top:1.5px solid var(--ink);
+  margin-bottom:3rem;
+}
+.section__head h2{font-size:clamp(1.85rem,3.6vw,2.9rem)}
+.section__note{
+  font-family:var(--mono);font-size:.72rem;line-height:1.7;
+  color:var(--ink-soft);max-width:46ch;margin:0;
+}
+@media(min-width:860px){
+  .section__head{grid-template-columns:1fr auto;align-items:end}
+  .section__note{text-align:right}
+}
+
+/* ---------- case study rows ---------- */
+.case{
+  border-top:1px solid var(--rule);
+  padding:2.6rem 0;
+  display:grid;gap:2rem;
+}
+.case:first-of-type{border-top:1.5px solid var(--ink)}
+@media(min-width:900px){
+  .case{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:3.2rem;align-items:start}
+  .case--flip .case__media{order:2}
+}
+
+/* document plate / image slot */
+.plate{
+  position:relative;
+  aspect-ratio:4/3;
+  background:
+    linear-gradient(var(--paper),var(--paper)) padding-box,
+    repeating-linear-gradient(45deg,rgba(28,110,107,.10) 0 8px,transparent 8px 16px);
+  border:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.plate img{width:100%;height:100%;object-fit:cover}
+.plate__slot{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-soft);text-align:center;
+  padding:1.5rem;line-height:1.9;
+}
+.plate__slot b{display:block;color:var(--sea);font-weight:600}
+
+/* the signature element: status stamp */
+.stamp{
+  position:absolute;top:.9rem;right:.9rem;
+  font-family:var(--mono);font-size:.6rem;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;
+  padding:.5rem .7rem;
+  border:2px solid currentColor;
+  box-shadow:inset 0 0 0 1px currentColor;
+  color:var(--stamp);
+  background:rgba(242,240,232,.55);
+  transform:rotate(-11deg) scale(.82);
+  opacity:0;
+  transition:transform .55s cubic-bezier(.2,.9,.3,1.25),opacity .35s ease;
+  text-align:center;line-height:1.35;
+}
+.stamp b{display:block;font-weight:600}
+.stamp em{display:block;font-style:normal;font-size:.85em;opacity:.75;letter-spacing:.1em}
+.stamp--progress{color:var(--sea);transform:rotate(6deg) scale(.82)}
+.case.is-in .stamp{opacity:.92;transform:rotate(-11deg) scale(1)}
+.case.is-in .stamp--progress{transform:rotate(6deg) scale(1)}
+
+/* case body */
+.case__fields{
+  display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;
+  font-family:var(--mono);font-size:.66rem;font-weight:500;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);
+  margin-bottom:1rem;
+}
+.case__fields span b{color:var(--ink);font-weight:600}
+.case h3{font-size:clamp(1.4rem,2.6vw,2rem);margin-bottom:.85rem}
+.case__lede{
+  font-style:italic;color:var(--sea);font-size:1.06em;
+  margin:0 0 1.6rem;max-width:48ch;
+}
+.field{margin:0 0 1.15rem;max-width:62ch}
+.field__label{
+  display:block;font-family:var(--mono);font-size:.63rem;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:.25rem;
+}
+.stack{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.6rem 0 1.3rem}
+.stack li{
+  list-style:none;
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.35rem .6rem;border:1px solid var(--rule);color:var(--ink-soft);
+}
+.links{display:flex;flex-wrap:wrap;gap:1.4rem}
+.links a{
+  font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.09em;
+  text-transform:uppercase;text-decoration:none;color:var(--ink);
+  border-bottom:1.5px solid var(--gold);padding-bottom:2px;
+  transition:color .2s,border-color .2s;
+}
+.links a:hover{color:var(--sea);border-bottom-color:var(--sea)}
+.links a::after{content:" →";letter-spacing:0}
+
+/* ---------- approach ---------- */
+.grid3{display:grid;gap:2rem}
+@media(min-width:820px){.grid3{grid-template-columns:repeat(3,1fr);gap:2.8rem}}
+.principle{border-top:1.5px solid var(--gold);padding-top:1.1rem}
+.principle h3{font-size:1.12rem;margin-bottom:.55rem;letter-spacing:-.01em}
+.principle p{margin:0;font-size:.98rem;color:var(--ink-soft)}
+
+.toolbar{
+  margin-top:3.2rem;padding-top:1.6rem;border-top:1px solid var(--rule);
+  display:grid;gap:1.4rem;
+}
+@media(min-width:820px){.toolbar{grid-template-columns:auto 1fr;gap:2.5rem;align-items:start}}
+.toolbar h3{
+  font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--sea);white-space:nowrap;
+}
+.toolbar ul{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0}
+.toolbar li{
+  list-style:none;font-family:var(--mono);font-size:.66rem;letter-spacing:.09em;
+  text-transform:uppercase;padding:.4rem .65rem;background:var(--paper);
+  border:1px solid var(--rule);color:var(--ink-soft);
+}
+.section--tint .toolbar li{background:var(--paper)}
+
+/* ---------- about ---------- */
+.about{display:grid;gap:2.6rem}
+@media(min-width:900px){.about{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:4rem;align-items:start}}
+.about__copy p{max-width:58ch}
+.about__copy p:first-of-type{font-size:1.18em;line-height:1.5}
+.portrait{
+  aspect-ratio:4/5;border:1px solid var(--rule);
+  background:repeating-linear-gradient(45deg,rgba(28,110,107,.10) 0 8px,transparent 8px 16px);
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.tag{
+  margin-top:1rem;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-soft);line-height:1.9;
+}
+.tag b{color:var(--sea);font-weight:600}
+
+/* ---------- contact ---------- */
+.contact{background:var(--cover);color:var(--paper)}
+.contact .section__head{border-top-color:var(--rule-light)}
+.contact .section__head h2{color:var(--paper)}
+.contact .section__note{color:rgba(242,240,232,.6)}
+.contact__grid{display:grid;gap:2.6rem}
+@media(min-width:880px){.contact__grid{grid-template-columns:1fr 1fr;gap:4rem}}
+.contact__intro p{color:rgba(242,240,232,.82);max-width:44ch}
+.channels{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:0}
+.channels li{border-top:1px solid var(--rule-light)}
+.channels li:last-child{border-bottom:1px solid var(--rule-light)}
+.channels a{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1rem 0;text-decoration:none;
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--paper);transition:color .2s,padding .2s;
+}
+.channels a:hover{color:var(--gold);padding-left:.5rem}
+.channels span{color:rgba(242,240,232,.5);letter-spacing:.06em;text-transform:none}
+
+form{display:grid;gap:1.1rem}
+label{
+  display:block;font-family:var(--mono);font-size:.65rem;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.45rem;
+}
+input,textarea{
+  width:100%;background:transparent;border:none;
+  border-bottom:1.5px solid var(--rule-light);
+  color:var(--paper);font-family:var(--body);font-size:1rem;font-weight:300;
+  padding:.6rem 0;transition:border-color .2s;
+}
+input:focus,textarea:focus{border-bottom-color:var(--gold);outline:none}
+textarea{resize:vertical;min-height:5.5rem}
+form button{
+  justify-self:start;margin-top:.6rem;cursor:pointer;
+  font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;padding:.95rem 1.6rem;
+  background:var(--gold);border:1.5px solid var(--gold);color:var(--cover-2);
+  transition:background .2s,color .2s,transform .2s;
+}
+form button:hover{background:transparent;color:var(--gold);transform:translateY(-2px)}
+
+/* ---------- footer ---------- */
+.footer{
+  background:var(--cover-2);color:rgba(242,240,232,.55);
+  padding:2rem 0;border-top:1px solid var(--rule-light);
+}
+.footer__in{
+  max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);
+  display:flex;flex-wrap:wrap;gap:.8rem 2rem;justify-content:space-between;
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  .reveal{opacity:1;transform:none}
+  .stamp{opacity:.92;transform:rotate(-11deg)}
+  .stamp--progress{transform:rotate(6deg)}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav__in">
+    <a class="nav__brand" href="#top">Laura Miranda<span>.</span></a>
+    <ul class="nav__links">
+      <li><a href="#work">Case Studies</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Let's Talk</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero__in">
+    <p class="hero__route">Puerto Rico <i>→</i> Florida <i>·</i> Instructional Designer</p>
+    <h1>I build learning that's clear, engaging, and <em>actually sticks</em>.</h1>
+    <p class="hero__sub">I come from international education, so I design for the moment before someone needs to know something — the pre-departure, the first shift, the registration deadline. Courses, video, and job aids for real people and real outcomes.</p>
+    <div class="hero__cta">
+      <a class="btn btn--solid" href="#work">View case studies</a>
+      <a class="btn btn--ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= CASE STUDIES ================= -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <h2>Case Studies</h2>
+      <p class="section__note">Five projects across higher education and student services. Some assets live behind organizational drives — happy to walk through anything on a call.</p>
+    </div>
+
+    <!-- 1 -->
+    <article class="case reveal">
+      <div class="case__media">
+        <div class="plate">
+          <div class="stamp stamp--progress"><b>In Progress</b><em>2025</em></div>
+          <div class="plate__slot"><b>Image slot</b>Course hero / module screenshot<br>Recommended 1200 × 900</div>
+        </div>
+      </div>
+      <div class="case__body">
+        <p class="case__fields">
+          <span>Status <b>In Progress</b></span>
+          <span>Year <b>2025</b></span>
+          <span>Format <b>E-Learning Course</b></span>
+        </p>
+        <h3>Passport to Adventure: Pre-Departure Course</h3>
+        <p class="case__lede">To get students genuinely ready for life abroad — before the plane, not after the crisis.</p>
+
+        <p class="field"><span class="field__label">Problem</span>Students heading into study abroad and international internships were arriving underprepared. That gap showed up as mental health crises overseas, lower program retention, and a heavier caseload for study abroad advisors.</p>
+
+        <p class="field"><span class="field__label">Solution</span>An asynchronous, modular course covering living, learning, and working abroad. Each module breaks into micro-courses on cultural adjustment, health and safety, and academics. Completion is built into the pre-departure requirements, so it reaches every traveler.</p>
+
+        <p class="field"><span class="field__label">The work</span>This started as a 45-minute video. I rebuilt it as a course with low-stakes assessments, realistic branching scenarios, and bite-sized modules that deliver what students need without burying them. The Storyline build is headed for the organization's LMS.</p>
+
+        <ul class="stack">
+          <li>Articulate Storyline</li><li>Canva</li><li>PowerPoint</li>
+        </ul>
+        <p class="links">
+          <a href="https://drive.google.com/drive/folders/1La7q9r6UreA90OIF5fg8VINU5ZWtvIVD?usp=drive_link">Main module</a>
+          <a href="https://drive.google.com/drive/folders/16nfY_UO_GZ5FpfGMbdxPb30rD4I9XR8O?usp=drive_link">Style guide</a>
+          <a href="https://360.articulate.com/review/content/7c812d39-0f68-4774-97b7-bba9d3d25f81/review">Try the scenario: Celeste's Situation</a>
+        </p>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="case case--flip reveal">
+      <div class="case__media">
+        <div class="plate">
+          <div class="stamp"><b>Completed</b><em>2020</em></div>
+          <div class="plate__slot"><b>Image slot</b>Video still or storyboard frame<br>Recommended 1200 × 900</div>
+        </div>
+      </div>
+      <div class="case__body">
+        <p class="case__fields">
+          <span>Status <b>Completed</b></span>
+          <span>Year <b>2020</b></span>
+          <span>Format <b>Video</b></span>
+        </p>
+        <h3>FSC Course Registration Guide</h3>
+        <p class="case__lede">To take the fear out of registration and give advisors their calendars back.</p>
+
+        <p class="field"><span class="field__label">Problem</span>First-year students found course registration confusing and intimidating. They booked advising appointments to get through it, and the volume was overwhelming the advising team.</p>
+
+        <p class="field"><span class="field__label">Solution</span>A short, comprehensive video guide that walks students through registration end to end, with practical tips for getting it right the first time.</p>
+
+        <p class="field"><span class="field__label">The work</span>A collaborative build with a colleague. I covered instructional design, script development, content and video editing, graphic design, and storyboarding. We kept it deliberately brief and script-led so students stayed with it the whole way through.</p>
+
+        <ul class="stack">
+          <li>PowerPoint</li><li>Canva</li><li>Camtasia</li>
+        </ul>
+        <p class="links">
+          <a href="https://drive.google.com/file/d/1NzvzIjJZ3tCfFNNp6s6Chwr4uSvRnCIc/view?usp=drive_link">Watch the video</a>
+        </p>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="case reveal">
+      <div class="case__media">
+        <div class="plate">
+          <div class="stamp"><b>Completed</b><em>2020</em></div>
+          <div class="plate__slot"><b>Image slot</b>Rise course screenshot or handbook spread<br>Recommended 1200 × 900</div>
+        </div>
+      </div>
+      <div class="case__body">
+        <p class="case__fields">
+          <span>Status <b>Completed</b></span>
+          <span>Year <b>2020</b></span>
+          <span>Format <b>Microlearning</b></span>
+        </p>
+        <h3>Emergency Response Essentials for Duty Officers</h3>
+        <p class="case__lede">To make sure everyone on the response team knows their role before the call comes in.</p>
+
+        <p class="field"><span class="field__label">Problem</span>Training new and current duty officers meant handing them a basic PowerPoint. Staff struggled to understand their responsibilities, find key resources, or see what a good response actually looks like — and nothing about it scaled.</p>
+
+        <p class="field"><span class="field__label">Solution</span>I rebuilt the deck as a navigable microlearning course laying out expectations, resources, and practical scenarios, so onboarding is consistent no matter who runs it. I paired it with a handbook that works as a quick reference on shift.</p>
+
+        <p class="field"><span class="field__label">The work</span>A self-paced Rise 360 module developed from the original slides, supporting onboarding for anyone joining the Emergency Response team for the first time.</p>
+
+        <ul class="stack">
+          <li>Articulate Rise 360</li><li>Canva</li><li>Google Docs</li>
+        </ul>
+        <p class="links">
+          <a href="https://drive.google.com/drive/folders/1-D5ZiLkLokiqAOnbXVROiAJUjDpyUq0W?usp=drive_link">See course images</a>
+        </p>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="case case--flip reveal">
+      <div class="case__media">
+        <div class="plate">
+          <div class="stamp"><b>Completed</b><em>2020</em></div>
+          <div class="plate__slot"><b>Image slot</b>Campaign graphic or video still<br>Recommended 1200 × 900</div>
+        </div>
+      </div>
+      <div class="case__body">
+        <p class="case__fields">
+          <span>Status <b>Completed</b></span>
+          <span>Year <b>2020</b></span>
+          <span>Format <b>Video Series</b></span>
+        </p>
+        <h3>Moc Spotlight: First-Generation Celebration</h3>
+        <p class="case__lede">To show first-gen students the people already doing it — on their own campus.</p>
+
+        <p class="field"><span class="field__label">The work</span>For Florida Southern College's First-Generation Celebrations, I developed and scheduled a week-long social campaign. The Moc Spotlight series featured FSC professionals who identify as first-gen, telling the story of how they navigated college.</p>
+
+        <p class="field"><span class="field__label">My role</span>Videography, script writing, graphic design, and video editing.</p>
+
+        <ul class="stack">
+          <li>PowerPoint</li><li>Canva</li><li>Camtasia</li>
+        </ul>
+        <p class="links">
+          <a href="https://drive.google.com/file/d/1i96DYNzUMH7_NR8zHF6YexbwaTYoXlQE/view?usp=drive_link">Watch the series</a>
+        </p>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="case reveal">
+      <div class="case__media">
+        <div class="plate">
+          <div class="stamp"><b>Ongoing</b><em>Various</em></div>
+          <div class="plate__slot"><b>Image slot</b>Handbook cover or job aid spread<br>Recommended 1200 × 900</div>
+        </div>
+      </div>
+      <div class="case__body">
+        <p class="case__fields">
+          <span>Status <b>Ongoing</b></span>
+          <span>Year <b>Various</b></span>
+          <span>Format <b>Print &amp; Digital</b></span>
+        </p>
+        <h3>Handbooks &amp; Support Materials</h3>
+        <p class="case__lede">To keep the answer within reach after the training ends.</p>
+
+        <p class="field"><span class="field__label">The work</span><em style="color:var(--stamp)">[Add 2–3 sentences here.]</em> This section had no description on the original site. Worth writing: what kinds of handbooks and job aids you build, who uses them, and one concrete example of a document that replaced a recurring question or a support ticket.</p>
+
+        <ul class="stack">
+          <li>Canva</li><li>Google Workspace</li><li>PowerPoint</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= APPROACH ================= -->
+<section class="section section--tint" id="approach">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <h2>How I Work</h2>
+      <p class="section__note">Student development and adult learning theory are the framework — the tools change, the questions don't.</p>
+    </div>
+
+    <div class="grid3 reveal">
+      <div class="principle">
+        <h3>Start with the behavior</h3>
+        <p>Before the module list, the question is what someone needs to do differently, and where they'll be standing when they need to do it. That determines the format, not the other way around.</p>
+      </div>
+      <div class="principle">
+        <h3>Design for the learner, not the topic</h3>
+        <p>Adult learners bring context and time pressure. Content gets sized to fit real attention: short modules, low-stakes practice, and scenarios that look like the situations they're heading into.</p>
+      </div>
+      <div class="principle">
+        <h3>Build so it can be maintained</h3>
+        <p>Style guides, handbooks, and clean source files mean the work outlives the project. Someone else should be able to pick it up and update it without starting over.</p>
+      </div>
+    </div>
+
+    <div class="toolbar reveal">
+      <h3>Toolkit</h3>
+      <ul>
+        <li>Articulate Storyline</li>
+        <li>Rise 360</li>
+        <li>Camtasia</li>
+        <li>Canva</li>
+        <li>PowerPoint</li>
+        <li>Google Workspace</li>
+        <li>Storyboarding</li>
+        <li>Script writing</li>
+        <li>Scenario design</li>
+        <li>Microlearning</li>
+        <li>Video production</li>
+        <li>Style guides</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <h2>About</h2>
+      <p class="section__note">Hola — I'm Laura.</p>
+    </div>
+
+    <div class="about reveal">
+      <div>
+        <div class="portrait">
+          <div class="plate__slot"><b>Portrait slot</b>Recommended 800 × 1000</div>
+        </div>
+        <p class="tag">
+          <b>Based in</b> Florida, USA<br>
+          <b>From</b> Puerto Rico<br>
+          <b>Field</b> International education
+        </p>
+      </div>
+
+      <div class="about__copy">
+        <p>I'm an international education professional, born in Puerto Rico and now living in sunny Florida.</p>
+
+        <p>I'm a budding instructional designer who likes finding creative, effective learning experiences for individuals and organizations. I take pride in solving everyday problems in unexpected ways — learning new technologies, keeping up with the field, and holding e-learning content to a learner-centric standard. True to my background, student development and adult learning theory shape how I approach a problem before I open a single authoring tool.</p>
+
+        <p>Outside the work: two pups named Louis and Winston who are the light of my life, a good book with a hot cup of tea, travelling the world with my husband, and cozy nights re-watching the Lord of the Rings trilogy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <h2>Let's Talk</h2>
+      <p class="section__note">Collaborations, contract work, or a role you think might fit — I'd love to hear from you.</p>
+    </div>
+
+    <div class="contact__grid reveal">
+      <div class="contact__intro">
+        <p>Tell me a little about the problem you're trying to solve and who it's for. That's usually the fastest way into a good conversation.</p>
+        <ul class="channels">
+          <li><a href="https://www.linkedin.com/in/laura-miranda-rivera-85572089">LinkedIn <span>/laura-miranda-rivera</span></a></li>
+          <li><a href="https://www.instagram.com/_lauragoesplaces/">Instagram <span>@_lauragoesplaces</span></a></li>
+          <li><a href="mailto:hello@example.com">Email <span>add your address</span></a></li>
+        </ul>
+      </div>
+
+      <form id="contactForm">
+        <div>
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="cf-msg">Message</label>
+          <textarea id="cf-msg" name="message" rows="4" required></textarea>
+        </div>
+        <button type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__in">
+    <span>© Laura Miranda</span>
+    <span>Instructional Design Portfolio</span>
+    <span>Made in Florida ☀</span>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal + stamp landing
+(function(){
+  var items = document.querySelectorAll('.reveal, .case');
+  if(!('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('is-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold:0.14, rootMargin:'0px 0px -40px 0px' });
+  items.forEach(function(el){ io.observe(el); });
+})();
+
+// Contact form -> opens the visitor's mail client. Replace the address below.
+(function(){
+  var TO = 'hello@example.com'; // <-- change this
+  var form = document.getElementById('contactForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var n = document.getElementById('cf-name').value;
+    var e = document.getElementById('cf-email').value;
+    var m = document.getElementById('cf-msg').value;
+    var subject = encodeURIComponent('Portfolio enquiry from ' + n);
+    var body = encodeURIComponent(m + '\n\n— ' + n + '\n' + e);
+    window.location.href = 'mailto:' + TO + '?subject=' + subject + '&body=' + body;
+  });
+})();
+</script>
+
+</body>
+</html>
